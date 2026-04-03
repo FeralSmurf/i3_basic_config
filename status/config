@@ -1,0 +1,87 @@
+# i3status configuration file.
+# see "man i3status" for documentation.
+
+# It is important that this file is edited as UTF-8.
+# The following line should contain a sharp s:
+# ß
+# If the above line is not correctly displayed, fix your editor first!
+
+general {
+        colors = true
+        color_good = "#cdd6f4"      # White (Catppuccin Text)
+        color_degraded = "#fab387"  # Peach
+        color_bad = "#f38ba8"       # Red
+        interval = 60
+        separator = ""
+}
+
+# order += "ipv6"
+order += "wireless _first_"
+# order += "ethernet _first_"
+order += "disk /"
+order += "disk /home"
+order += "read_file kbd"
+order += "read_file brightness"
+order += "battery all"
+order += "volume master"
+order += "tztime local"
+
+read_file kbd {
+        path = "/tmp/kbd_layout"
+        format = "KBD %content | "
+}
+
+volume master {
+        format = "VOL %volume |"
+        format_muted = "VOL muted (%volume) | "
+        device = "pulse"
+}
+
+read_file brightness {
+        path = "/sys/class/backlight/intel_backlight/brightness"
+        format = "BRT %content | "
+}
+
+wireless _first_ {
+        format_up = "W%quality at %essid | "
+        format_down = "W down | "
+}
+
+ethernet _first_ {
+        format_up = "E %ip (%speed) | "
+        format_down = "E down | "
+}
+
+battery all {
+        format = "%status %percentage %remaining | "
+        status_chr = "CHR"
+        status_bat = "BAT"
+        status_unk = "IDLE"
+        status_full = "FULL"
+        path = "/sys/class/power_supply/BAT%d/uevent"
+        low_threshold = 10
+        last_full_capacity = true
+        integer_battery_capacity = true
+}
+
+disk "/" {
+        format = "SPC /%avail "
+}
+
+disk "/home" {
+        format = "/home %avail | "
+}
+
+load {
+        format = "%1min | "
+}
+
+memory {
+        format = "%used / %available | "
+        threshold_degraded = "1G"
+        format_degraded = "MEMORY < %available | "
+}
+
+tztime local {
+        format = "T %Y-%m-%d %H:%M "
+}
